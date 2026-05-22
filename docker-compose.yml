@@ -1,0 +1,48 @@
+---
+version: '3.5'
+services:
+  warpstream-agent:
+    image: public.ecr.aws/warpstream-labs/warpstream_agent:latest
+    hostname: warpstream-agent
+    container_name: warpstream-agent
+    command: ["agent"]
+    ports:
+      - "9092:9092"   # Kafka
+      - "8080:8080"   # HTTP / metrics
+    environment:
+      WARPSTREAM_BUCKET_URL: file:///tmp
+      WARPSTREAM_AGENT_KEY: "<ws-agent-key>"
+      WARPSTREAM_DEFAULT_VIRTUAL_CLUSTER_ID: "<ws-vci>"
+      WARPSTREAM_REGION: ap-southeast-1
+      WARPSTREAM_ADVERTISE_HOSTNAME_STRATEGY: custom
+      WARPSTREAM_ADVERTISE_HOSTNAME_CUSTOM: "warpstream-agent"
+      WARPSTREAM_PROXY_ADVERTISED_HOST: "warpstream-agent"
+      TMPDIR: /tmp
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.9.2
+    hostname: schema-registry
+    container_name: schema-registry
+    ports:
+      - "8085:8085"
+    depends_on:
+      - warpstream-agent
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: http://schema-registry:8085
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://warpstream-agent:9092
+      SCHEMA_REGISTRY_KAFKASTORE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_BOOTSTRAP_SERVERS: PLAINTEXT://warpstream-agent:9092
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000" # MinIO API port
+      - "9001:9001" # MinIO Console port
+    volumes:
+      - ./minio_data:/data # Persist MinIO data
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=password
+    command: server /data --console-address ":9001"

@@ -1,0 +1,14 @@
+{
+   "apiVersion": "cmf.confluent.io/v1",
+   "kind": "KafkaCatalog",
+   "metadata": {
+     "name": "kafka-cat"
+   },
+   "spec": {
+     "srInstance": {
+       "connectionConfig": {
+         "schema.registry.url": "http://host.minikube.internal:8085"
+       }
+     }
+   }
+}
