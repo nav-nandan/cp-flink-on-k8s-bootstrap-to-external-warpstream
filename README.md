@@ -7,7 +7,7 @@ Overall design of the set up describing a cp-flink deployment on K8s that bootst
 - kube networking to bootstrap to CP brokers and schema registry - this is a little bit tricky when running cp-flink on minikube and having to get it to bootstrap to an external CP running on docker
 - run and test Flink SQL statements via Flink SQL shell
 
-![cp-flink-minikube-external-warpstream-docker-compose](https://github.com/nav-nandan/cp-flink-k8s-bootstrap-warpstream-external/blob/main/cp-flink-minikube-to-external-warpstream-docker-compose.png)
+![cp-flink-minikube-external-warpstream-docker-compose](https://github.com/nav-nandan/cp-flink-on-k8s-bootstrap-to-external-warpstream/blob/main/cp-flink-minikube-to-external-warpstream-docker-compose.png)
 
 ## Steps to setup
 Clone the repo and set working directory
@@ -195,4 +195,4 @@ Details: Statement execution completed.
 +------------+
 ```
 
-![warpstream-topics-view](https://github.com/nav-nandan/cp-flink-k8s-bootstrap-warpstream-external/blob/main/warpstream-topics-view.png)
+![warpstream-topics-view](https://github.com/nav-nandan/cp-flink-on-k8s-bootstrap-to-external-warpstream/blob/main/warpstream-topics-view.png)
